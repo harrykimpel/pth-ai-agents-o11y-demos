@@ -1,4 +1,4 @@
-"""Launch one of the Porto demos with Destination → Conditions → Itinerary.
+"""Launch one of the Vilnius demos with Destination → Conditions → Itinerary.
 
 python web_app_multiagent.py --demo 2  # http://127.0.0.1:5005
 DEMO_ENGINE=fixture works without model credentials; live uses your normal .env.

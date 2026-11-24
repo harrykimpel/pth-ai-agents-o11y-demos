@@ -11,7 +11,7 @@
 {% set blocked = security is defined and security and security.blocked %}
 {% set fixture_mode = 'fixture' in engine|string|lower %}
 <div class="shell">
-  <header class="site-header"><a class="wordmark" href="/" aria-label="WanderAI home">Wander<span>AI</span></a><p class="session-label">Porto Tech Hub <span aria-hidden="true">/</span> Demo {{ demo_id }}</p></header>
+  <header class="site-header"><a class="wordmark" href="/" aria-label="WanderAI home">Wander<span>AI</span></a><p class="session-label">Build Stuff <span aria-hidden="true">/</span> Demo {{ demo_id }}</p></header>
   <main id="main">
     <div class="eyebrow">{{ focus }}</div>
     <h1>{{ 'Request blocked' if blocked else 'Unable to create the plan' }}</h1>

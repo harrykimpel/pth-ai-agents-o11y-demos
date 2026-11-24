@@ -1,7 +1,8 @@
-# Stage checklist — Porto Tech Hub
+# Stage checklist — Build Stuff
 
-Use the README for setup before conference day. After adding “Who am I” as slide 2,
-the demo cue slides are 14, 22 and 27. Start the apps and prepare backend traces
+Use the README for setup before conference day. In the Build Stuff deck (45-minute slot),
+the demo cue slides are 15 (Demo 1) and 24 (Demo 2). Demo 3 is backup material on
+appendix slide 43, outside the timed run. Start the apps and prepare backend traces
 before the session. Use synthetic inputs; keep the filled `.env` off screen.
 
 **v1.2.0 upgrade:** Replace the whole bundle, stop any older app processes, then
@@ -32,7 +33,7 @@ python .\web_app_demo2.py
 Change the entry point for the other demos. The environment setting persists in
 that terminal; changing `.env` alone may not change the selected engine.
 
-## Demo 1 — 5 minutes · slide 14
+## Demo 1 — 5 minutes · slide 15 (fallback: slide 16)
 
 ```bash
 DEMO_ENGINE=fixture python web_app_demo1.py
@@ -47,7 +48,7 @@ DEMO_ENGINE=fixture python web_app_demo1.py
 **Say:** “Weather is simulated. In fixture mode, the planner is simulated too;
 a live SDK/model run produces the framework’s real model/tool spans.”
 
-## Demo 2 — 4 minutes · slide 22
+## Demo 2 — 4 minutes · slide 24 (fallback: slide 25)
 
 ```bash
 DEMO_ENGINE=live python web_app_demo2.py
@@ -86,7 +87,7 @@ model call occurs. Identify the mode switch clearly. The submitted form retains
 the fixture selector and controls in both its action query and hidden fields;
 posted form/JSON values take precedence over the query.
 
-## Demo 3 — 4 minutes · slide 27
+## Demo 3 — backup, 4 minutes · appendix slide 43 (fallback: slide 29)
 
 ```bash
 DEMO_ENGINE=fixture python web_app_demo3.py

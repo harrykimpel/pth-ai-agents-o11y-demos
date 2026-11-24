@@ -12,7 +12,7 @@
 <div class="shell">
   <header class="site-header">
     <a class="wordmark" href="/" aria-label="WanderAI home">Wander<span>AI</span></a>
-    <p class="session-label">Porto Tech Hub <span aria-hidden="true">/</span> Demo {{ demo_id }}</p>
+    <p class="session-label">Build Stuff <span aria-hidden="true">/</span> Demo {{ demo_id }}</p>
   </header>
   <main id="main">
     <div class="eyebrow">{{ focus }}</div>
@@ -56,7 +56,7 @@
         const data = JSON.parse(document.getElementById('evaluation-bundle').textContent);
         const file = new Blob([JSON.stringify(data, null, 2)], {type: 'application/json'});
         const url = URL.createObjectURL(file), link = document.createElement('a');
-        link.href = url; link.download = 'porto-demo2-run.json'; link.click();
+        link.href = url; link.download = 'vilnius-demo2-run.json'; link.click();
         setTimeout(() => URL.revokeObjectURL(url), 60000);
       });
       </script>

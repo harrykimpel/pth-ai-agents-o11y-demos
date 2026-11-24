@@ -1,4 +1,4 @@
-# Porto Tech Hub — three dedicated conference demos
+# Build Stuff — three dedicated conference demos
 
 **Bundle version: 1.2.0.** Replace the entire previous bundle and restart the apps
 when upgrading. Do not mix a new entry point with older shared files or templates.
@@ -37,7 +37,13 @@ policies separately inspectable. The uploaded source file is not overwritten.
 To select one for a repository that expects `web_app.py`, copy that entry point
 under the name `web_app.py` alongside the other bundle files. Its default port
 remains the one in the table; set `PORT=5002` if your existing launcher expects it.
-`STAGE-CHECKLIST.md` gives the short 5/4/4-minute route with the updated slide numbers.
+`STAGE-CHECKLIST.md` gives the short route with the Build Stuff slide numbers: Demos 1
+and 2 (5 and 4 minutes) are in the 45-minute session; Demo 3 is backup material.
+
+This branch (`build-stuff-vilnius`) adapts the Porto Tech Hub bundle for Build Stuff:
+the fixed destination is Vilnius, and service names, logger, version strings and the
+simulated weather (rainy, 3 °C) changed accordingly. The Porto version remains on
+`feature/multi-agent-workflow`.
 
 ## Setup
 
@@ -105,7 +111,7 @@ run; it does not replace that run with offline execution.
 
 All weather data is explicitly **simulated**, including in live-model mode.
 The registered tools are read-only and do not book, pay, or send data elsewhere.
-The fixed destination is Porto; the demonstrated contract supports food and
+The fixed destination is Vilnius; the demonstrated contract supports food and
 architecture interests and durations of 1–14 days. These are conference apps,
 using Flask's development server. `DEMO_HOST` and `PORT` can override the local
 bind/port when forwarding a Codespace or container requires it.
@@ -222,7 +228,7 @@ candidate source. For a live injected run, the evaluated candidate is the bad
 fixture; the original model output is retained separately. Then:
 
 ```bash
-python export_run.py porto-demo2-run.json --out reports/from-web
+python export_run.py vilnius-demo2-run.json --out reports/from-web
 python release_gate.py --candidate reports/from-web/candidate.json --contract reports/from-web/contract.json --report reports/from-web/gate.json
 ```
 
@@ -253,7 +259,7 @@ attack text. Scanned, flagged and actually blocked counters are distinct.
 
 The detector is deliberately a teaching aid. It does not establish general
 injection protection, detect every indirect attack, configure Foundry guardrails
-or replace authorization. The weather tool is restricted to Porto; no booking or
+or replace authorization. The weather tool is restricted to Vilnius; no booking or
 payment tool exists. Foundry policy assignment/support still needs verification
 in your real deployment. A detector exception returns a controlled failure before
 work rather than silently allowing the request.
@@ -264,14 +270,14 @@ Each process initializes providers once, using your `OTEL_EXPORTER_OTLP_*`
 environment configuration and an optional console exporter. Default service names:
 
 ```text
-wanderai-porto-demo1
-wanderai-porto-demo2
-wanderai-porto-demo3
+wanderai-vilnius-demo1
+wanderai-vilnius-demo2
+wanderai-vilnius-demo3
 ```
 
 Leave `OTEL_SERVICE_NAME` unset for those distinct names, or override deliberately.
 Set the regional New Relic endpoint and ingest header privately; this package
-does not embed keys. The child logger `agent_framework.porto_demo` uses the
+does not embed keys. The child logger `agent_framework.vilnius_demo` uses the
 framework handler/export path and records trace/span correlation.
 
 The root request span has `app.demo`, `app.execution.mode`, workflow/prompt

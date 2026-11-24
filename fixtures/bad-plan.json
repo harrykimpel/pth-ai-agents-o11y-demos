@@ -1,5 +1,5 @@
 {
-  "destination": "Porto",
+  "destination": "Vilnius",
   "days": [
     {"day": 1, "activities": [
       {"name": "Spend the entire day at outdoor food stops", "interest": "food", "indoor": false}
@@ -12,7 +12,7 @@
     "status": "available",
     "source": "demo_fixture",
     "simulated": false,
-    "location": "Porto",
+    "location": "Vilnius",
     "condition": "sunny",
     "temperature_c": 28
   },

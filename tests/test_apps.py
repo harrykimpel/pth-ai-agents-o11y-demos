@@ -240,7 +240,7 @@ def test_actual_sdk_tool_roundtrip_and_two_request_lifetimes(monkeypatch, demo, 
     from agent_framework.openai import OpenAIChatClient
 
     closed_clients = []; requests = []
-    final_text = ('A final simulated Porto itinerary.' if demo == '1' else
+    final_text = ('A final simulated Vilnius itinerary.' if demo == '1' else
                   (common.ROOT / 'fixtures/good-plan.json').read_text())
 
     @asynccontextmanager
@@ -254,7 +254,7 @@ def test_actual_sdk_tool_roundtrip_and_two_request_lifetimes(monkeypatch, demo, 
                 output = [dict(type='function_call', id=f'fc_{i}', call_id=f'call_{i}',
                                name=name, arguments=args, status='completed')
                           for i, (name, args) in enumerate([
-                              ('get_random_destination', '{}'), ('get_weather', '{"location":"Porto"}'),
+                              ('get_random_destination', '{}'), ('get_weather', '{"location":"Vilnius"}'),
                               ('get_datetime', '{}')])]
             else:
                 output = [dict(type='reasoning', id='rs_test', summary=[dict(type='summary_text', text='Used the tool evidence.')]),
@@ -288,7 +288,7 @@ def test_actual_sdk_tool_roundtrip_and_two_request_lifetimes(monkeypatch, demo, 
             else:
                 assert response.get_json()['travel_plan'] == final_text
             assert response.get_json()['reasoning'] == ['Used the tool evidence.']
-            assert response.get_json()['evidence']['weather']['temperature_c'] == 18
+            assert response.get_json()['evidence']['weather']['temperature_c'] == 3
     assert closed_clients == [True, True]
     assert len(requests) == 4
     assert requests[0]['reasoning'] == {'effort': 'high', 'summary': 'detailed'}

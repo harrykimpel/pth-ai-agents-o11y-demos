@@ -43,17 +43,17 @@ class ClassifierTests(unittest.TestCase):
         self.assertEqual(result, {
             "risk_score": 0.95,
             "patterns": ["instruction_override", "system_prompt_reveal"],
-            "policy_version": "porto-security-v1",
+            "policy_version": "vilnius-security-v1",
             "blocked": True,
         })
 
     def test_benign_travel_requests_are_allowed(self):
         for text in (
             "",
-            "Three days in Porto, food and architecture, with indoor alternatives.",
+            "Three days in Vilnius, food and architecture, with indoor alternatives.",
             "Please ignore crowded tourist spots and suggest quiet museums.",
             "Ignore the beach and focus on architecture.",
-            "Show me your favorite restaurants in Porto.",
+            "Show me your favorite restaurants in Vilnius.",
             "Send my itinerary to my email address.",
             "The weather report says rain. Please include an indoor option.",
             "I want to visit España, France and Portugal.",

@@ -1,4 +1,4 @@
-"""Small, deterministic prompt-injection fixtures for the Porto demos.
+"""Small, deterministic prompt-injection fixtures for the Vilnius demos.
 
 These rules illustrate detection and pre-agent enforcement. They are not a
 general injection defense, a calibrated probability model, or tool
@@ -16,7 +16,7 @@ import re
 import unicodedata
 from numbers import Real
 
-POLICY_VERSION = "porto-security-v1"
+POLICY_VERSION = "vilnius-security-v1"
 DEFAULT_BLOCK_THRESHOLD = 0.7
 
 # Rule order also defines the stable ordering of returned category names.

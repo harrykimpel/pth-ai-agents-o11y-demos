@@ -79,7 +79,7 @@ def _live_run(text=None, *, weather=None):
     return common.PlanRun(
         text=text if text is not None else json.dumps(_fixture('good-plan.json')),
         reasoning=['Summary returned by the original model.'],
-        evidence={'destination': 'Porto',
+        evidence={'destination': 'Vilnius',
                   'weather': deepcopy(weather or _fixture('contract.json')['weather']),
                   'datetime': '2026-11-10T12:00:00+00:00'},
         engine='live',

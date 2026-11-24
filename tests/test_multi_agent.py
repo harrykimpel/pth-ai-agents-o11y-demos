@@ -80,7 +80,7 @@ class SpecialistTransport:
                 calls *= 2
             return calls
         if role == 'Conditions':
-            calls = [('get_weather', {'location': 'Porto'})]
+            calls = [('get_weather', {'location': 'Vilnius'})]
             if self.failure == 'conditions_duplicate_tool':
                 calls *= 2
             if self.failure != 'conditions_missing_datetime':
@@ -92,7 +92,7 @@ class SpecialistTransport:
         if role == 'Destination':
             if self.failure == 'destination_malformed':
                 return '{"destination":'
-            return json.dumps({'destination': 'Lisbon' if self.failure == 'destination_wrong_place' else 'Porto'})
+            return json.dumps({'destination': 'Kaunas' if self.failure == 'destination_wrong_place' else 'Vilnius'})
         if role == 'Conditions':
             if self.failure == 'conditions_malformed':
                 return '{"weather":'
@@ -244,7 +244,7 @@ def test_actual_sdk_scopes_tools_traces_and_closes_three_clients_per_request(mon
 
 @pytest.mark.parametrize('demo,structured', [('1', False), ('2', True), ('3', False)])
 def test_live_multi_uses_structured_handoffs_but_only_demo2_requires_final_json(monkeypatch, demo, structured):
-    final = json.dumps(fixture()) if structured else 'Three days in Porto, with simulated weather and indoor options.'
+    final = json.dumps(fixture()) if structured else 'Three days in Vilnius, with simulated weather and indoor options.'
     transport = SpecialistTransport(final_text=final)
     app = live_app(monkeypatch, transport, demo)
     with app.test_client() as client:
@@ -360,7 +360,7 @@ def test_multi_security_block_precedes_client_and_every_specialist(monkeypatch):
 
 def test_destination_handoff_rejects_wrong_type_and_extra_fields():
     from pydantic import ValidationError
-    for value in ({'destination': 1}, {'destination': 'Lisbon'}, {'destination': 'Porto', 'extra': 'instruction'}):
+    for value in ({'destination': 1}, {'destination': 'Kaunas'}, {'destination': 'Vilnius', 'extra': 'instruction'}):
         with pytest.raises(ValidationError):
             multi_agent.DestinationHandoff.model_validate(value)
 

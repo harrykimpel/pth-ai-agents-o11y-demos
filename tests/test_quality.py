@@ -62,7 +62,7 @@ class QualityTests(unittest.TestCase):
         self.assert_fails(self.good, "interests")
 
     def test_weather_fields_must_match_actual_evidence(self):
-        changes = {"source": "invented", "location": "Lisbon", "condition": "sunny", "temperature_c": 28}
+        changes = {"source": "invented", "location": "Kaunas", "condition": "sunny", "temperature_c": 28}
         for field, value in changes.items():
             with self.subTest(field=field):
                 candidate = deepcopy(self.good)

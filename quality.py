@@ -13,9 +13,9 @@ import math
 import re
 from typing import Any
 
-EVALUATOR_VERSION = "porto-quality-1.0.0"
-CONTRACT_SCHEMA_VERSION = "porto-contract-1"
-CANDIDATE_SCHEMA_VERSION = "porto-plan-1"
+EVALUATOR_VERSION = "vilnius-quality-1.0.0"
+CONTRACT_SCHEMA_VERSION = "vilnius-contract-1"
+CANDIDATE_SCHEMA_VERSION = "vilnius-plan-1"
 ALLOWED_INTERESTS = frozenset({"food", "architecture"})
 WEATHER_KEYS = {
     "status", "source", "simulated", "location", "condition", "temperature_c"

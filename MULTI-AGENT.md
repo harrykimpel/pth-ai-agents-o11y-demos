@@ -1,6 +1,6 @@
 # Destination → Conditions → Itinerary
 
-The multi-agent workflow implements the specialist design from the Porto slides
+The multi-agent workflow implements the specialist design from the Build Stuff slides
 using three actual Microsoft Agent Framework agents and a small sequential
 Python coordinator. Each stage finishes and validates its result before the next
 agent is created. It uses direct awaited agent calls rather than a dynamic
@@ -8,11 +8,11 @@ supervisor or an unbounded conversation between agents.
 
 | Agent | Registered tools | Output or responsibility |
 | --- | --- | --- |
-| Destination | `get_random_destination` | Typed `DestinationHandoff`, confirming the authorized Porto destination |
+| Destination | `get_random_destination` | Typed `DestinationHandoff`, confirming the authorized Vilnius destination |
 | Conditions | `get_weather`, `get_datetime` | Typed `ConditionsHandoff`, matching the weather/time evidence actually recorded by the tools |
 | Itinerary | None | The final answer, based on the request and validated handoffs |
 
-The destination remains fixed to Porto and weather remains simulated. There are
+The destination remains fixed to Vilnius and weather remains simulated. There are
 no booking, payment, or external-write tools. This demonstrates orchestration,
 handoff validation and observability; it does not add durable transaction state.
 
@@ -74,7 +74,7 @@ The UI banner and `/health` report the selected workflow and execution engine.
 ## What happens at each handoff
 
 The Destination agent must call its one registered tool. Its structured result
-must confirm Porto and match the destination evidence in the request context.
+must confirm Vilnius and match the destination evidence in the request context.
 It cannot call the weather or time tools.
 
 The Conditions agent receives that validated destination. It must call weather

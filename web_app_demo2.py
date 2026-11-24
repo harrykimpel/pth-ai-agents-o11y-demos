@@ -54,7 +54,7 @@ def create_app():
                 trip = parse_trip()
                 run = await execute_planner(trip, structured=True)
                 candidate_text, provenance, original = evaluation_input(run, span)
-                contract = dict(destination='Porto', duration_days=trip.duration,
+                contract = dict(destination='Vilnius', duration_days=trip.duration,
                                 interests=list(trip.interests), weather=run.evidence.get('weather'))
                 with current_app.extensions['tracer'].start_as_current_span('evaluate_trip') as evaluation_span:
                     evaluation_span.set_attribute('app.evaluation.candidate_source', provenance['candidate_source'])

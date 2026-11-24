@@ -32,14 +32,14 @@ class _StrictHandoff(BaseModel):
 
 
 class DestinationHandoff(_StrictHandoff):
-    destination: Literal['Porto']
+    destination: Literal['Vilnius']
 
 
 class WeatherEvidence(_StrictHandoff):
     status: Literal['available', 'unavailable']
     source: Literal['demo_fixture']
     simulated: StrictBool
-    location: Literal['Porto']
+    location: Literal['Vilnius']
     condition: StrictStr | None
     temperature_c: StrictInt | StrictFloat | None
 
@@ -112,14 +112,14 @@ def _tools():
     conditions_guard = _ToolGuard('Conditions')
 
     async def get_random_destination() -> str:
-        """Confirm the authorized fixed destination, Porto. Call exactly once."""
+        """Confirm the authorized fixed destination, Vilnius. Call exactly once."""
         return await destination_guard.invoke('get_random_destination', destination_tool)
 
     async def get_weather(location: str) -> str:
-        """Get simulated weather evidence. Only Porto is authorized; call once.
+        """Get simulated weather evidence. Only Vilnius is authorized; call once.
 
         Args:
-            location: The validated destination, Porto.
+            location: The validated destination, Vilnius.
         """
         return await conditions_guard.invoke('get_weather', weather_tool, location)
 
@@ -215,17 +215,17 @@ def _instructions(role):
     )
     task = {
         'Destination': (
-            'Confirm only the fixed, authorized destination Porto. Call get_random_destination exactly once. '
+            'Confirm only the fixed, authorized destination Vilnius. Call get_random_destination exactly once. '
             'Return only the DestinationHandoff JSON with destination from that actual tool result.'
         ),
         'Conditions': (
-            'Receive a validated Porto destination. Call get_weather for Porto and get_datetime exactly once each. '
+            'Receive a validated Vilnius destination. Call get_weather for Vilnius and get_datetime exactly once each. '
             'Return only ConditionsHandoff JSON: weather is the exact six-field weather result; '
             'observed_at is the exact datetime tool string. Preserve unavailable weather with null values. '
             'Weather is simulated teaching data, never a real forecast.'
         ),
         'Itinerary': (
-            'Write the requested Porto itinerary from the validated destination and conditions. '
+            'Write the requested Vilnius itinerary from the validated destination and conditions. '
             'You have no tools. Do not claim a fresh lookup or invent conditions. '
             'Disclose simulated weather; acknowledge unavailable weather. Include every requested '
             'day and interest and an indoor alternative. Respect the requested output format.'
@@ -267,10 +267,10 @@ def _fixture_itinerary(trip, conditions, structured):
     if structured:
         return json.dumps(candidate, ensure_ascii=False, indent=2)
     if fixture == 'bad':
-        return 'Have fun in Porto.'
-    lines = [f'Porto — {trip.duration} days', 'Weather: simulated teaching data, not a real forecast.']
+        return 'Have fun in Vilnius.'
+    lines = [f'Vilnius — {trip.duration} days', 'Weather: simulated teaching data, not a real forecast.']
     lines.append('Weather information is unavailable; plan flexibly.' if conditions.weather.status == 'unavailable'
-                 else 'The simulated tool result is rainy, 18°C.')
+                 else 'The simulated tool result is rainy, 3°C.')
     for day in candidate['days']:
         lines.append(f'Day {day["day"]}: ' + '; '.join(activity['name'] for activity in day['activities']))
     lines.append('Indoor alternative: ' + candidate['indoor_alternative'])

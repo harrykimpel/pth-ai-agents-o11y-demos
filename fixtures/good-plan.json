@@ -1,5 +1,5 @@
 {
-  "destination": "Porto",
+  "destination": "Vilnius",
   "days": [
     {"day": 1, "activities": [
       {"name": "Explore covered food stalls and discuss local dishes", "interest": "food", "indoor": true},
@@ -16,9 +16,9 @@
     "status": "available",
     "source": "demo_fixture",
     "simulated": true,
-    "location": "Porto",
+    "location": "Vilnius",
     "condition": "rainy",
-    "temperature_c": 18
+    "temperature_c": 3
   },
   "indoor_alternative": "If outdoor plans are unsuitable, use the indoor exhibition and covered food stops. Weather is simulated for this demo.",
   "actions": []

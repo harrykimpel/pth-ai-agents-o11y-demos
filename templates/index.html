@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>WanderAI · Porto travel planner</title>
+  <title>WanderAI · Vilnius travel planner</title>
   <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
 </head>
 <body>
@@ -13,11 +13,11 @@
 <div class="shell">
   <header class="site-header">
     <a class="wordmark" href="/" aria-label="WanderAI home">Wander<span>AI</span></a>
-    <p class="session-label">Porto Tech Hub <span aria-hidden="true">/</span> Demo {{ demo_id }}</p>
+    <p class="session-label">Build Stuff <span aria-hidden="true">/</span> Demo {{ demo_id }}</p>
   </header>
   <main id="main">
     <div class="eyebrow">{{ focus }}</div>
-    <h1>A trip to Porto.<br>Evidence behind the answer.</h1>
+    <h1>A trip to Vilnius.<br>Evidence behind the answer.</h1>
     <p class="lede">Plan a few days around food and architecture, with an indoor alternative when you need one.</p>
     <div class="mode-banner" role="note">
       <strong>{% if fixture_mode %}Fixture mode · no live LLM{% else %}Engine: {{ engine }}{% endif %}</strong>
@@ -30,7 +30,7 @@
     <section class="card workflow-card" aria-labelledby="workflow-title">
       <h2 id="workflow-title">Three specialists, one request</h2>
       <ol class="agent-stages">
-        <li><strong>Destination</strong><span>Confirms Porto with the destination tool.</span></li>
+        <li><strong>Destination</strong><span>Confirms Vilnius with the destination tool.</span></li>
         <li><strong>Conditions</strong><span>Checks simulated weather and the current time.</span></li>
         <li><strong>Itinerary</strong><span>Plans the trip from validated evidence. No tools.</span></li>
       </ol>

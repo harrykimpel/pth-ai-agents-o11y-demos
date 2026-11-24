@@ -38,6 +38,17 @@ Updated 13 November 2026 for bundle v1.2.0 and the optional multi-agent workflow
 - Exported multi-agent good/bad candidates return 0/1 from the independent gate.
   Mobile rendering at 390 pixels has no horizontal overflow or JavaScript errors.
 
+## Build Stuff (Vilnius) branch — 24 November 2026
+
+- Fixed destination, fixtures, prompts, service names, logger and version strings
+  changed from Porto to Vilnius; simulated weather is now rainy, 3 °C.
+- Local rerun on Windows: 116 pytest cases and 65 subtests passed; 5 cases in
+  `tests/test_apps.py` returned HTTP 502 from the planner path. The same 5 failed on
+  `feature/multi-agent-workflow` before the change, with a filled local `.env` present.
+- `release_gate.py` returned 0 for `fixtures/good-plan.json` and 1 for
+  `fixtures/bad-plan.json`.
+- No browser checks, live model calls or New Relic export were repeated for this branch.
+
 Model HTTP requests were mocked. No real model deployment, Foundry guardrail
 configuration, New Relic account or GitHub Actions workflow was executed during
 preparation. Rehearse those actual connections before presenting.
