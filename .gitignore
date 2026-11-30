@@ -2,6 +2,7 @@
 .env.old
 .venv/
 .porto-venv/
+.old.porto-venv/
 __pycache__/
 .pytest_cache/
 reports/

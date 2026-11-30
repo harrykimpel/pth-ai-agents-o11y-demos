@@ -5,7 +5,7 @@ rem echo Logging started at %date% %time% > %LOGFILE%
 setlocal
 cd /d "%~dp0"
 
-call .porto-venv\Scripts\activate.bat
+call .venv\Scripts\activate.bat
 if errorlevel 1 (
     echo Failed to activate the virtual environment.
     exit /b 1
