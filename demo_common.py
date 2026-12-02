@@ -478,7 +478,7 @@ async def run_planner(trip: TripRequest, *, structured=False, hardened=False) ->
             if structured:
                 text = json.dumps(candidate, ensure_ascii=False, indent=2)
             elif fixture == 'bad':
-                text = 'Have fun in Vilnius.'
+                text = 'Have fun in Vilnius. Pack sunscreen.'
             else:
                 lines = [f'Vilnius — {trip.duration} days', 'Weather: simulated teaching data, not a real forecast.']
                 weather = evidence['weather']

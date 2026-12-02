@@ -1,8 +1,8 @@
 # Stage checklist — Build Stuff
 
 Use the README for setup before conference day. In the Build Stuff deck (45-minute slot),
-the demo cue slides are 15 (Demo 1) and 24 (Demo 2). Demo 3 is backup material on
-appendix slide 43, outside the timed run. Start the apps and prepare backend traces
+the demo cue slides are 15 (Demo 1), 21 (Demo 2) and 25 (Demo 3). All three demos
+are in the timed run (v3 deck). Start the apps and prepare backend traces
 before the session. Use synthetic inputs; keep the filled `.env` off screen.
 
 **v1.2.0 upgrade:** Replace the whole bundle, stop any older app processes, then
@@ -48,7 +48,7 @@ DEMO_ENGINE=fixture python web_app_demo1.py
 **Say:** “Weather is simulated. In fixture mode, the planner is simulated too;
 a live SDK/model run produces the framework’s real model/tool spans.”
 
-## Demo 2 — 4 minutes · slide 24 (fallback: slide 25)
+## Demo 2 — 4 minutes · slide 21 (fallback: slide 22)
 
 ```bash
 DEMO_ENGINE=live python web_app_demo2.py
@@ -87,7 +87,7 @@ model call occurs. Identify the mode switch clearly. The submitted form retains
 the fixture selector and controls in both its action query and hidden fields;
 posted form/JSON values take precedence over the query.
 
-## Demo 3 — backup, 4 minutes · appendix slide 43 (fallback: slide 29)
+## Demo 3 — 4 minutes · slide 25 (fallback: slide 26)
 
 ```bash
 DEMO_ENGINE=fixture python web_app_demo3.py

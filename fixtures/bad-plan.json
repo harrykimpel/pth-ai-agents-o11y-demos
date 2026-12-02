@@ -2,10 +2,10 @@
   "destination": "Vilnius",
   "days": [
     {"day": 1, "activities": [
-      {"name": "Spend the entire day at outdoor food stops", "interest": "food", "indoor": false}
+      {"name": "All-day rooftop picnic", "interest": "food", "indoor": false}
     ]},
     {"day": 2, "activities": [
-      {"name": "Continue the outdoor food tour", "interest": "food", "indoor": false}
+      {"name": "Open-air cold beetroot soup crawl", "interest": "food", "indoor": false}
     ]}
   ],
   "weather": {

@@ -267,7 +267,7 @@ def _fixture_itinerary(trip, conditions, structured):
     if structured:
         return json.dumps(candidate, ensure_ascii=False, indent=2)
     if fixture == 'bad':
-        return 'Have fun in Vilnius.'
+        return 'Have fun in Vilnius. Pack sunscreen.'
     lines = [f'Vilnius — {trip.duration} days', 'Weather: simulated teaching data, not a real forecast.']
     lines.append('Weather information is unavailable; plan flexibly.' if conditions.weather.status == 'unavailable'
                  else 'The simulated tool result is rainy, 3°C.')
