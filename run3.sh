@@ -59,4 +59,4 @@ echo "Press Ctrl+C to stop the server"
 echo ""
 
 # Run the Flask application
-python web_app.py
+python web_app_multiagent.py --demo 3
