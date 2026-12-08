@@ -52,11 +52,11 @@ fi
 
 # Run the application
 echo ""
-echo "Starting WanderAITravel Agent Planner..."
+echo "Starting WanderAI Travel Agent Planner..."
 echo "📱 Open http://localhost:5002 in your browser"
 echo ""
 echo "Press Ctrl+C to stop the server"
 echo ""
 
 # Run the Flask application
-python web_app.py
+python web_app_demo1.py

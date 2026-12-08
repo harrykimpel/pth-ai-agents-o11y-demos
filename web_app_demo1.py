@@ -2,6 +2,11 @@
 
 Run: python web_app_demo1.py (http://127.0.0.1:5002)
 """
+import os
+from dotenv import load_dotenv
+
+load_dotenv()
+
 from flask import current_app
 from demo_common import (InputError, create_base_app, execute_planner, parse_trip,
                          plan_payload, record_outcome, reject_input, request_scope,
